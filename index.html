@@ -159,9 +159,11 @@
             min-width: 600px;
         }
 
-        @media (max-width: 640px) {
+        /* === RESPONSIVE TABLE (CARD LAYOUT FOR MOBILE & TABLET) === */
+        @media (max-width: 768px) {
             .mobile-table-card {
                 display: block;
+                width: 100%;
             }
 
             .mobile-table-card thead {
@@ -171,44 +173,51 @@
             .mobile-table-card tbody {
                 display: flex;
                 flex-direction: column;
-                gap: 0.75rem;
+                gap: 1rem;
                 padding: 0.5rem;
             }
 
             .mobile-table-card tbody tr {
                 display: flex;
                 flex-direction: column;
-                background: rgba(255, 255, 255, 0.03);
-                border-radius: 0;
-                padding: 1rem;
-                border: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                padding: 1.25rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             }
 
             .mobile-table-card tbody tr td {
                 display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0.5rem 0;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.75rem 0;
                 border: none !important;
+                border-bottom: 1px dashed rgba(255, 255, 255, 0.1) !important;
+                font-size: 0.9rem;
+                gap: 0.4rem;
+            }
+
+            .mobile-table-card tbody tr td:last-child {
+                border-bottom: none !important;
+                padding-bottom: 0;
             }
 
             .mobile-table-card tbody tr td::before {
                 content: attr(data-label);
-                font-weight: 700;
-                font-size: 0.7rem;
+                font-weight: 800;
+                font-size: 0.75rem;
                 text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: rgba(255, 255, 255, 0.4);
+                letter-spacing: 0.05em;
+                color: rgba(255, 255, 255, 0.5);
+                width: 100%;
+                text-align: left;
             }
-
-            .mobile-table-card tbody tr td:first-child {
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                padding-bottom: 0.75rem;
-                margin-bottom: 0.25rem;
-            }
-
-            .mobile-table-card tbody tr td:first-child::before {
-                display: none;
+            
+            .td-content {
+                text-align: left;
+                width: 100%;
+                word-wrap: break-word;
             }
         }
 
@@ -289,7 +298,7 @@
 
         @media (max-width: 480px) {
             .hide-on-mobile {
-                display: none !important;
+                /* Modified: don't hide columns if card layout shows them properly */
             }
         }
 
@@ -465,7 +474,7 @@
 
         <!-- TAHAP 3: Tabel Riwayat Pertumbuhan -->
         <div id="tabelRiwayat"
-            class="hidden fade-in glass-card overflow-hidden w-full flex flex-col border-white/10 shadow-2xl max-w-4xl mx-auto mb-2 max-h-[35vh] sm:max-h-[45vh]">
+            class="hidden fade-in glass-card overflow-hidden w-full flex flex-col border-white/10 shadow-2xl max-w-4xl mx-auto mb-6">
             <div class="p-3 sm:p-4 border-b border-white/5 flex justify-between items-center bg-white/5">
                 <div>
                     <h3 class="section-title font-black text-teal-50/90 uppercase tracking-tight">Riwayat Pertumbuhan
@@ -669,21 +678,27 @@
                 let catatanText = (item.catatan !== "-" && item.catatan !== "") ? item.catatan : "-";
 
                 tr.innerHTML = `
-                    <td data-label="Tanggal" class="px-3 py-2 text-center font-black text-white/90 italic tracking-tighter text-[10px] sm:text-xs">${item.tanggal}</td>
+                    <td data-label="Tanggal" class="px-3 py-2 text-center font-black text-white/90 italic tracking-tighter text-[10px] sm:text-xs">
+                        <span class="td-content">${item.tanggal}</span>
+                    </td>
                     <td data-label="Tinggi" class="px-3 py-2 text-center">
-                        <span class="stat-badge bg-teal-500/20 text-teal-300 rounded-none font-black border border-teal-500/30 shadow-md inline-block">${item.tinggi} CM</span>
+                        <span class="td-content"><span class="stat-badge bg-teal-500/20 text-teal-300 rounded-none font-black border border-teal-500/30 shadow-md inline-block">${item.tinggi} CM</span></span>
                     </td>
                     <td data-label="Berat" class="px-3 py-2 text-center">
-                        <span class="stat-badge bg-indigo-500/20 text-indigo-300 rounded-none font-black border border-indigo-500/30 shadow-md inline-block">${item.berat} KG</span>
+                        <span class="td-content"><span class="stat-badge bg-indigo-500/20 text-indigo-300 rounded-none font-black border border-indigo-500/30 shadow-md inline-block">${item.berat} KG</span></span>
                     </td>
                     <td data-label="L. Perut" class="px-3 py-2 text-center">
-                        <span class="stat-badge bg-emerald-500/20 text-emerald-300 rounded-none font-black border border-emerald-500/30 shadow-md inline-block">${item.l_perut || '-'} CM</span>
+                        <span class="td-content"><span class="stat-badge bg-emerald-500/20 text-emerald-300 rounded-none font-black border border-emerald-500/30 shadow-md inline-block">${item.l_perut || '-'} CM</span></span>
                     </td>
                     <td data-label="L. Kepala" class="px-3 py-2 text-center">
-                        <span class="stat-badge bg-amber-500/20 text-amber-300 rounded-none font-black border border-amber-500/30 shadow-md inline-block">${item.l_kepala || '-'} CM</span>
+                        <span class="td-content"><span class="stat-badge bg-amber-500/20 text-amber-300 rounded-none font-black border border-amber-500/30 shadow-md inline-block">${item.l_kepala || '-'} CM</span></span>
                     </td>
-                    <td data-label="Catatan" class="px-3 py-2 text-teal-100/90 text-[10px] sm:text-xs italic leading-relaxed whitespace-normal min-w-[120px] sm:min-w-[150px] font-medium hide-on-mobile">${catatanText}</td>
-                    <td data-label="Pemeriksa" class="px-3 py-2 text-teal-200/70 text-[8px] sm:text-[9px] font-black uppercase tracking-widest hide-on-mobile">${item.pemeriksa}</td>
+                    <td data-label="Catatan" class="px-3 py-2 text-teal-100/90 text-[10px] sm:text-xs italic leading-relaxed whitespace-normal min-w-[120px] sm:min-w-[150px] font-medium">
+                        <span class="td-content text-left md:text-center block">${catatanText}</span>
+                    </td>
+                    <td data-label="Pemeriksa" class="px-3 py-2 text-teal-200/70 text-[8px] sm:text-[9px] font-black uppercase tracking-widest">
+                        <span class="td-content">${item.pemeriksa}</span>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
