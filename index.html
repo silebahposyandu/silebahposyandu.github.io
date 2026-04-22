@@ -9,13 +9,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Sistem Pemantauan Tumbuh Kembang Anak</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
@@ -26,43 +22,24 @@
             --glass: rgba(255, 255, 255, 0.05);
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            font-size: clamp(12px, 1.5vw, 16px);
-        }
-
+        * { box-sizing: border-box; }
+        html { font-size: clamp(12px, 1.5vw, 16px); }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: #061e1b;
             color: #f1f5f9;
-            /* text-slate-100 */
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             overflow-x: hidden;
             min-height: 100vh;
             min-height: 100dvh;
         }
 
         @keyframes pulse-logo {
-
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-
-            50% {
-                transform: scale(0.9);
-                opacity: 0.6;
-            }
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.9); opacity: 0.6; }
         }
 
-        .animate-blink-logo {
-            animation: pulse-logo 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
+        .animate-blink-logo { animation: pulse-logo 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
         .glass-card {
             background: rgba(255, 255, 255, 0.05);
@@ -80,268 +57,89 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
-        @media (hover: none) {
-            .glass-card:hover {
-                transform: none;
-            }
-        }
+        @media (hover: none) { .glass-card:hover { transform: none; } }
 
-        .shimmer-btn {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
+        .shimmer-btn { position: relative; overflow: hidden; transition: all 0.3s ease; }
         .shimmer-btn::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 20%;
-            height: 200%;
+            content: ''; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%;
             background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: rotate(30deg);
-            transition: all 0.6s ease;
+            transform: rotate(30deg); transition: all 0.6s ease;
         }
+        .shimmer-btn:hover::after { left: 120%; }
+        @media (hover: none) { .shimmer-btn::after { display: none; } }
 
-        .shimmer-btn:hover::after {
-            left: 120%;
-        }
-
-        @media (hover: none) {
-            .shimmer-btn::after {
-                display: none;
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .gradient-text {
             background: linear-gradient(135deg, #2dd4bf 0%, #818cf8 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        .custom-scrollbar::-webkit-scrollbar {
-            height: clamp(4px, 0.5vw, 6px);
-        }
+        .custom-scrollbar::-webkit-scrollbar { height: clamp(4px, 0.5vw, 6px); }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+        @media (min-width: 769px) { .table-responsive table { min-width: 600px; } }
 
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .table-responsive table {
-            min-width: 600px;
-        }
-
-        /* === RESPONSIVE TABLE (CARD LAYOUT FOR MOBILE & TABLET) === */
         @media (max-width: 768px) {
-            .mobile-table-card {
-                display: block;
-                width: 100%;
-            }
-
-            .mobile-table-card thead {
-                display: none;
-            }
-
-            .mobile-table-card tbody {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-                padding: 0.5rem;
-            }
-
+            .mobile-table-card { display: block; width: 100%; }
+            .mobile-table-card thead { display: none; }
+            .mobile-table-card tbody { display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem; }
             .mobile-table-card tbody tr {
-                display: flex;
-                flex-direction: column;
-                background: rgba(255, 255, 255, 0.05);
-                border-radius: 8px;
-                padding: 1.25rem;
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px; padding: 1.25rem; border: 1px solid rgba(255, 255, 255, 0.1);
                 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             }
-
             .mobile-table-card tbody tr td {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 0.75rem 0;
-                border: none !important;
-                border-bottom: 1px dashed rgba(255, 255, 255, 0.1) !important;
-                font-size: 0.9rem;
-                gap: 0.4rem;
+                display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem 0;
+                border: none !important; border-bottom: 1px dashed rgba(255, 255, 255, 0.1) !important;
+                font-size: 0.9rem; gap: 0.4rem;
             }
-
-            .mobile-table-card tbody tr td:last-child {
-                border-bottom: none !important;
-                padding-bottom: 0;
-            }
-
+            .mobile-table-card tbody tr td:last-child { border-bottom: none !important; padding-bottom: 0; }
             .mobile-table-card tbody tr td::before {
-                content: attr(data-label);
-                font-weight: 800;
-                font-size: 0.75rem;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-                color: rgba(255, 255, 255, 0.5);
-                width: 100%;
-                text-align: left;
+                content: attr(data-label); font-weight: 800; font-size: 0.75rem; text-transform: uppercase;
+                letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.5); width: 100%; text-align: left;
             }
-            
-            .td-content {
-                text-align: left;
-                width: 100%;
-                word-wrap: break-word;
-            }
+            .td-content { text-align: left; width: 100%; word-wrap: break-word; overflow-wrap: anywhere; hyphens: auto; }
         }
 
-        .toast-notification {
-            width: max-content;
-            max-width: clamp(240px, 85vw, 300px);
-        }
-
-        .header-logo-text h1 {
-            font-size: clamp(0.7rem, 2.5vw, 1.125rem);
-        }
-
-        .header-logo-text p {
-            font-size: clamp(0.5rem, 1.5vw, 0.625rem);
-        }
-
-        .hero-title {
-            font-size: clamp(1.25rem, 3vw, 2rem);
-            line-height: 1.2;
-        }
-
-        .section-title {
-            font-size: clamp(0.875rem, 2vw, 1.1rem);
-        }
-
-        .input-search {
-            font-size: clamp(0.75rem, 1.2vw, 0.875rem);
-            padding-top: clamp(0.5rem, 1.2vw, 0.75rem);
-            padding-bottom: clamp(0.5rem, 1.2vw, 0.75rem);
-        }
-
-        .btn-search {
-            padding-top: clamp(0.5rem, 1.2vw, 0.75rem);
-            padding-bottom: clamp(0.5rem, 1.2vw, 0.75rem);
-            min-width: auto;
-            width: 100%;
-        }
-
-        @media (min-width: 640px) {
-            .btn-search {
-                width: auto;
-                min-width: 120px;
-            }
-        }
-
-        .profile-avatar {
-            width: clamp(3rem, 8vw, 4rem);
-            height: clamp(3rem, 8vw, 4rem);
-            font-size: clamp(1.25rem, 3vw, 1.5rem);
-        }
-
-        .profile-name {
-            font-size: clamp(1rem, 3vw, 1.25rem);
-        }
-
-        .card-padding {
-            padding: clamp(0.75rem, 2vw, 1.25rem);
-        }
-
-        @media (min-width: 1024px) {
-            .card-padding {
-                padding: clamp(1rem, 1.5vw, 1.25rem);
-            }
-        }
-
-        .stat-badge {
-            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
-            padding: clamp(0.25rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 1rem);
-        }
-
-        .info-label {
-            font-size: clamp(0.5rem, 1.5vw, 0.625rem);
-        }
-
-        .info-value {
-            font-size: clamp(0.75rem, 2vw, 0.875rem);
-        }
-
-        @media (max-width: 480px) {
-            .hide-on-mobile {
-                /* Modified: don't hide columns if card layout shows them properly */
-            }
-        }
-
-        @media (min-width: 481px) and (max-width: 768px) {
-            .hide-on-tablet {
-                display: none !important;
-            }
-        }
-
-        .touch-target {
-            min-height: 44px;
-            min-width: 44px;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .touch-target:hover {
-                transform: scale(1.02);
-            }
-        }
+        .toast-notification { width: max-content; max-width: clamp(240px, 85vw, 300px); }
+        .header-logo-text h1 { font-size: clamp(0.7rem, 2.5vw, 1.125rem); }
+        .header-logo-text p { font-size: clamp(0.5rem, 1.5vw, 0.625rem); }
+        .hero-title { font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.2; }
+        .section-title { font-size: clamp(0.875rem, 2vw, 1.1rem); }
+        .input-search { font-size: clamp(0.75rem, 1.2vw, 0.875rem); padding-top: clamp(0.5rem, 1.2vw, 0.75rem); padding-bottom: clamp(0.5rem, 1.2vw, 0.75rem); }
+        .btn-search { padding-top: clamp(0.5rem, 1.2vw, 0.75rem); padding-bottom: clamp(0.5rem, 1.2vw, 0.75rem); min-width: auto; width: 100%; }
+        @media (min-width: 640px) { .btn-search { width: auto; min-width: 120px; } }
+        .profile-avatar { width: clamp(3rem, 8vw, 4rem); height: clamp(3rem, 8vw, 4rem); font-size: clamp(1.25rem, 3vw, 1.5rem); }
+        .profile-name { font-size: clamp(1rem, 3vw, 1.25rem); }
+        .card-padding { padding: clamp(0.75rem, 2vw, 1.25rem); }
+        @media (min-width: 1024px) { .card-padding { padding: clamp(1rem, 1.5vw, 1.25rem); } }
+        .stat-badge { font-size: clamp(0.65rem, 1.5vw, 0.8rem); padding: clamp(0.25rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 1rem); }
+        .info-label { font-size: clamp(0.5rem, 1.5vw, 0.625rem); }
+        .info-value { font-size: clamp(0.75rem, 2vw, 0.875rem); }
+        @media (min-width: 481px) and (max-width: 768px) { .hide-on-tablet { display: none !important; } }
+        .touch-target { min-height: 44px; min-width: 44px; }
+        @media (hover: hover) and (pointer: fine) { .touch-target:hover { transform: scale(1.02); } }
     </style>
 </head>
 
-<body
-    class="bg-gradient-to-br from-[#041a18] via-[#02110e] to-[#082420] text-slate-100 font-sans min-h-screen flex flex-col antialiased">
-    <!-- Loading Overlay -->
-    <div id="loadingOverlay"
-        class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#02110e]/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-500">
-        <img src="https://images2.imgbox.com/c7/79/OBaKP6iW_o.png" alt="Logo Posyandu"
-            class="w-24 sm:w-32 md:w-40 animate-blink-logo drop-shadow-2xl mb-4">
-        <p class="text-teal-400 font-bold uppercase tracking-widest text-xs sm:text-sm animate-pulse">Menyiapkan Data...
-        </p>
+<body class="bg-gradient-to-br from-[#041a18] via-[#02110e] to-[#082420] text-slate-100 font-sans min-h-screen flex flex-col antialiased">
+    <div id="loadingOverlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#02110e]/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-500">
+        <img src="https://images2.imgbox.com/c7/79/OBaKP6iW_o.png" alt="Logo Posyandu" class="w-24 sm:w-32 md:w-40 animate-blink-logo drop-shadow-2xl mb-4">
+        <p class="text-teal-400 font-bold uppercase tracking-widest text-xs sm:text-sm animate-pulse">Menyiapkan Data...</p>
     </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toastContainer"
-        class="fixed top-20 sm:top-24 right-3 sm:right-5 z-[999] flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toastContainer" class="fixed top-20 sm:top-24 right-3 sm:right-5 z-[999] flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Header / Navbar -->
     <header class="bg-black/20 backdrop-blur-xl border-b border-white/5 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4 flex justify-between items-center">
             <div class="flex items-center gap-2 sm:gap-3">
-                <div
-                    class="bg-gradient-to-br from-teal-500 to-indigo-600 text-white p-1.5 sm:p-2 md:p-2.5 rounded-none shadow-lg shadow-teal-500/20 flex-shrink-0">
+                <div class="bg-gradient-to-br from-teal-500 to-indigo-600 text-white p-1.5 sm:p-2 md:p-2.5 rounded-none shadow-lg shadow-teal-500/20 flex-shrink-0">
                     <i class="fa-solid fa-baby text-base sm:text-lg md:text-xl"></i>
                 </div>
                 <div class="header-logo-text">
@@ -360,64 +158,40 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main
-        class="flex-grow max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 pt-4 sm:pt-8 pb-4 w-full flex flex-col h-full justify-start">
-
-        <!-- Judul Dashboard & Sambutan -->
-        <div id="heroWelcome"
-            class="mb-3 sm:mb-4 fade-in flex flex-col items-center text-center transition-all duration-500">
+    <main class="flex-grow max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 pt-4 sm:pt-8 pb-4 w-full flex flex-col h-full justify-start">
+        
+        <div id="heroWelcome" class="mb-3 sm:mb-4 fade-in flex flex-col items-center text-center transition-all duration-500">
             <div class="inline-flex items-center mb-2">
-                <span
-                    class="px-2 py-0.5 bg-teal-500/10 text-teal-400 text-[8px] sm:text-[9px] font-black rounded-none uppercase tracking-widest border border-teal-500/20">Aplikasi
-                    Resmi</span>
+                <span class="px-2 py-0.5 bg-teal-500/10 text-teal-400 text-[8px] sm:text-[9px] font-black rounded-none uppercase tracking-widest border border-teal-500/20">Aplikasi Resmi</span>
             </div>
             <h2 class="hero-title font-black text-teal-50 tracking-tight uppercase">
                 Selamat Datang di <br class="hidden sm:block">
                 <span class="gradient-text">Dashboard POSYANDU</span>
             </h2>
             <div class="mt-2 flex flex-col items-center gap-1">
-                <div
-                    class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-none border border-white/10 shadow-lg">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-none border border-white/10 shadow-lg">
                     <i class="fa-solid fa-school text-teal-500/70 text-xs"></i>
                     <span class="text-xs font-bold text-teal-100/90 uppercase tracking-tighter">SDN NGADIREJO 03</span>
                 </div>
-                <p class="text-slate-500 font-bold uppercase text-[8px] sm:text-[9px] tracking-widest mt-1">Tahun Ajaran
-                    2025/2026</p>
+                <p class="text-slate-500 font-bold uppercase text-[8px] sm:text-[9px] tracking-widest mt-1">Tahun Ajaran 2025/2026</p>
             </div>
         </div>
 
-        <!-- Container Atas: Pencarian & Profil -->
-        <div id="topSectionGrid"
-            class="grid grid-cols-1 xl:grid-cols-2 gap-2 sm:gap-3 mb-2 sm:mb-3 items-stretch max-w-4xl mx-auto w-full transition-all duration-500">
-
-            <!-- TAHAP 1: Area Pencarian -->
-            <section id="areaPencarian"
-                class="glass-card card-padding relative overflow-hidden bg-gradient-to-br from-teal-500/5 to-indigo-500/5 xl:col-span-2 transition-all duration-500 flex flex-col justify-center items-center text-center">
-                <!-- Dekorasi background -->
-                <div
-                    class="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-teal-500/10 rounded-none blur-2xl -mr-12 -mt-12 pointer-events-none">
-                </div>
-
+        <div id="topSectionGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-2 sm:gap-3 mb-2 sm:mb-3 items-stretch max-w-4xl mx-auto w-full transition-all duration-500">
+            
+            <section id="areaPencarian" class="glass-card card-padding relative overflow-hidden bg-gradient-to-br from-teal-500/5 to-indigo-500/5 xl:col-span-2 transition-all duration-500 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-teal-500/10 rounded-none blur-2xl -mr-12 -mt-12 pointer-events-none"></div>
                 <div class="relative z-10 w-full max-w-2xl mx-auto">
-                    <h3 class="section-title font-black text-teal-50/90 mb-1.5 uppercase tracking-tight">Pencarian Data
-                        Siswa</h3>
-                    <p class="text-teal-400/60 mb-4 text-[10px] sm:text-xs leading-relaxed italic">Silakan masukkan
-                        <strong class="text-teal-200">Nama Lengkap</strong>, <strong class="text-teal-200">NIS</strong>,
-                        atau <strong class="text-teal-200">NISN</strong>.
-                    </p>
-
+                    <h3 class="section-title font-black text-teal-50/90 mb-1.5 uppercase tracking-tight">Pencarian Data Siswa</h3>
+                    <p class="text-teal-400/60 mb-4 text-[10px] sm:text-xs leading-relaxed italic">Silakan masukkan <strong class="text-teal-200">Nama Lengkap</strong>, <strong class="text-teal-200">NIS</strong>, atau <strong class="text-teal-200">NISN</strong>.</p>
                     <form id="formPencarian" class="relative flex flex-col sm:flex-row gap-2 w-full">
                         <div class="relative flex-grow">
                             <div class="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none">
                                 <i class="fa-solid fa-magnifying-glass text-slate-500 text-sm"></i>
                             </div>
-                            <input type="text" id="inputPencarian"
-                                class="input-search block w-full pl-10 sm:pl-12 pr-4 bg-white/5 border-2 border-white/10 rounded-none text-white placeholder-slate-600 focus:border-teal-500 focus:bg-white/10 outline-none transition-all duration-300 shadow-xl font-bold"
-                                placeholder="Nama, NIS, atau NISN..." autocomplete="off">
+                            <input type="text" id="inputPencarian" class="input-search block w-full pl-10 sm:pl-12 pr-4 bg-white/5 border-2 border-white/10 rounded-none text-white placeholder-slate-600 focus:border-teal-500 focus:bg-white/10 outline-none transition-all duration-300 shadow-xl font-bold" placeholder="Nama, NIS, atau NISN..." autocomplete="off">
                         </div>
-                        <button type="submit" id="btnCari"
-                            class="shimmer-btn btn-search bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-500 hover:to-indigo-500 text-teal-50 font-bold px-6 sm:px-8 rounded-none transition-all duration-300 flex items-center justify-center gap-2 shadow-2xl shadow-teal-900/40 uppercase tracking-tighter touch-target w-full sm:w-auto">
+                        <button type="submit" id="btnCari" class="shimmer-btn btn-search bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-500 hover:to-indigo-500 text-teal-50 font-bold px-6 sm:px-8 rounded-none transition-all duration-300 flex items-center justify-center gap-2 shadow-2xl shadow-teal-900/40 uppercase tracking-tighter touch-target w-full sm:w-auto">
                             <span id="btnText" class="text-xs sm:text-sm whitespace-nowrap">Cari Data</span>
                             <i id="btnIcon" class="fa-solid fa-arrow-right text-sm"></i>
                             <i id="btnLoading" class="fa-solid fa-circle-notch fa-spin hidden text-sm"></i>
@@ -426,36 +200,25 @@
                 </div>
             </section>
 
-            <!-- TAHAP 2: Profil Anak Card (Awalnya Disembunyikan / Hidden) -->
-            <div id="informasiPasien"
-                class="hidden fade-in glass-card card-padding xl:col-span-1 border-white/10 shadow-2xl bg-gradient-to-b from-teal-500/10 to-transparent flex-col justify-between h-full">
-                <h3 class="text-[8px] sm:text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3 sm:mb-4">
-                    Informasi Pasien</h3>
+            <div id="informasiPasien" class="hidden fade-in glass-card card-padding xl:col-span-1 border-white/10 shadow-2xl bg-gradient-to-b from-teal-500/10 to-transparent flex-col justify-between h-full">
+                <h3 class="text-[8px] sm:text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3 sm:mb-4">Informasi Pasien</h3>
                 <div class="flex flex-col items-center text-center mb-4 sm:mb-5">
-                    <div
-                        class="profile-avatar bg-white/5 text-teal-400 rounded-none flex items-center justify-center font-black shadow-inner mb-3 border border-white/10">
+                    <div class="profile-avatar bg-white/5 text-teal-400 rounded-none flex items-center justify-center font-black shadow-inner mb-3 border border-white/10">
                         <span id="inisialAnak">B</span>
                     </div>
-                    <h4 id="namaAnakDisplay"
-                        class="profile-name font-black text-teal-50/90 leading-tight uppercase tracking-tight">Budi
-                        Santoso</h4>
-                    <div
-                        class="mt-2.5 inline-flex items-center px-2.5 py-1 bg-white/5 rounded-none border border-white/10">
+                    <h4 id="namaAnakDisplay" class="profile-name font-black text-teal-50/90 leading-tight uppercase tracking-tight">Budi Santoso</h4>
+                    <div class="mt-2.5 inline-flex items-center px-2.5 py-1 bg-white/5 rounded-none border border-white/10">
                         <span class="text-[8px] sm:text-[9px] font-black text-teal-600/60 uppercase mr-2">NISN</span>
-                        <span id="nisnDisplay"
-                            class="text-[10px] sm:text-xs font-bold text-teal-400 tracking-wider">123456789</span>
+                        <span id="nisnDisplay" class="text-[10px] sm:text-xs font-bold text-teal-400 tracking-wider">123456789</span>
                     </div>
                 </div>
-
                 <div class="space-y-1.5 sm:space-y-2">
                     <div class="flex flex-col gap-0.5 p-2 sm:p-2.5 bg-white/5 rounded-none border border-white/5">
-                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Tanggal
-                            Lahir</span>
+                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Tanggal Lahir</span>
                         <span id="usiaDisplay" class="info-value font-bold text-teal-100/90 uppercase">-</span>
                     </div>
                     <div class="flex flex-col gap-0.5 p-2 sm:p-2.5 bg-white/5 rounded-none border border-white/5">
-                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Jenis
-                            Kelamin</span>
+                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Jenis Kelamin</span>
                         <span id="jkDisplay" class="info-value font-bold text-teal-100/90 uppercase">-</span>
                     </div>
                     <div class="flex flex-col gap-0.5 p-2 sm:p-2.5 bg-white/5 rounded-none border border-white/5">
@@ -463,35 +226,27 @@
                         <span id="ibuDisplay" class="info-value font-bold text-teal-100/90 uppercase">-</span>
                     </div>
                     <div class="flex flex-col gap-0.5 p-2 sm:p-2.5 bg-white/5 rounded-none border border-white/5">
-                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Alamat
-                            Rumah</span>
-                        <span id="alamatDisplay"
-                            class="info-value font-bold text-teal-100/90 uppercase text-[9px] sm:text-[10px] leading-tight">-</span>
+                        <span class="info-label font-black text-teal-600/40 uppercase tracking-widest">Alamat Rumah</span>
+                        <span id="alamatDisplay" class="info-value font-bold text-teal-100/90 uppercase text-[9px] sm:text-[10px] leading-tight">-</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TAHAP 3: Tabel Riwayat Pertumbuhan -->
-        <div id="tabelRiwayat"
-            class="hidden fade-in glass-card overflow-hidden w-full flex flex-col border-white/10 shadow-2xl max-w-4xl mx-auto mb-6">
+        <div id="tabelRiwayat" class="hidden fade-in glass-card overflow-hidden w-full flex flex-col border-white/10 shadow-2xl max-w-4xl mx-auto mb-6">
             <div class="p-3 sm:p-4 border-b border-white/5 flex justify-between items-center bg-white/5">
                 <div>
-                    <h3 class="section-title font-black text-teal-50/90 uppercase tracking-tight">Riwayat Pertumbuhan
-                    </h3>
-                    <p class="text-[9px] sm:text-[10px] text-teal-600/60 mt-0.5 italic">Data riwayat fisik siswa
-                        tervalidasi Puskesmas</p>
+                    <h3 class="section-title font-black text-teal-50/90 uppercase tracking-tight">Riwayat Pertumbuhan</h3>
+                    <p class="text-[9px] sm:text-[10px] text-teal-600/60 mt-0.5 italic">Data riwayat fisik siswa tervalidasi Puskesmas</p>
                 </div>
-                <button onclick="downloadAsWord()"
-                    class="flex items-center gap-2 px-3 py-2 bg-indigo-600/20 hover:bg-indigo-600/40 rounded-none border border-indigo-500/30 text-indigo-300 font-bold text-[8px] sm:text-[10px] uppercase tracking-wider transition-all duration-300 shadow-xl touch-target">
+                <button onclick="downloadAsWord()" class="flex items-center gap-2 px-3 py-2 bg-indigo-600/20 hover:bg-indigo-600/40 rounded-none border border-indigo-500/30 text-indigo-300 font-bold text-[8px] sm:text-[10px] uppercase tracking-wider transition-all duration-300 shadow-xl touch-target">
                     <i class="fa-solid fa-file-word text-sm"></i>
                     <span class="hidden sm:inline">Save Docs</span>
                 </button>
             </div>
             <div class="overflow-x-auto custom-scrollbar flex-grow table-responsive">
-                <table class="mobile-table-card w-full text-left text-xs sm:text-sm whitespace-nowrap">
-                    <thead
-                        class="bg-white/5 text-slate-500 font-black text-[8px] sm:text-[9px] uppercase tracking-widest">
+                <table class="mobile-table-card w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-white/5 text-slate-500 font-black text-[8px] sm:text-[9px] uppercase tracking-widest">
                         <tr>
                             <th class="px-3 py-2 sm:py-3 text-center">Tanggal</th>
                             <th class="px-3 py-2 sm:py-3 text-center">Tinggi</th>
@@ -499,12 +254,12 @@
                             <th class="px-3 py-2 sm:py-3 text-center">L. Perut</th>
                             <th class="px-3 py-2 sm:py-3 text-center">L. Kepala</th>
                             <th class="px-3 py-2 sm:py-3 hide-on-mobile">Catatan Medis</th>
+                            <th class="px-3 py-2 sm:py-3 hide-on-mobile">Masukan Saran</th>
                             <th class="px-3 py-2 sm:py-3 hide-on-mobile">Pemeriksa</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-white/5 text-teal-100/70">
-                        <!-- Data tabel diisi via JS -->
-                    </tbody>
+                        </tbody>
                 </table>
             </div>
         </div>
@@ -512,9 +267,8 @@
 
     <footer class="py-3 sm:py-4 border-t border-white/5 bg-black/20 mt-auto">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 text-center">
-            <p
-                class="text-slate-500 text-[8px] sm:text-[10px] font-black tracking-[0.2em] sm:tracking-[0.4em] uppercase italic">
-                &copy; 2025 SDN NGADIREJO 03 - INTEGRATED DIGITAL HEALTH SYSTEM
+            <p class="text-slate-500 text-[8px] sm:text-[10px] font-black tracking-[0.2em] sm:tracking-[0.4em] uppercase italic">
+                &copy; 2026 SDN NGADIREJO 03 - INTEGRATED DIGITAL HEALTH SYSTEM
             </p>
             <p class="text-teal-600/50 text-[7px] sm:text-[8px] font-bold tracking-[0.1em] uppercase mt-1">
                 Created by Fudak Winduko
@@ -526,6 +280,7 @@
         let globalProfile = null;
         let globalHistory = [];
 
+        // Ganti URL ini dengan URL Web App dari GAS Anda yang baru
         const API_URL = "https://script.google.com/macros/s/AKfycbzKy52XHUfTKWPJdee6joSflTtLO4GEZIfoQODaOSAuNrM4_DV4VQB-QgSGWcsWAsm7/exec";
 
         const now = new Date();
@@ -538,11 +293,9 @@
 
             let icon = type === 'error' ? '<i class="fa-solid fa-triangle-exclamation text-red-500"></i>'
                 : '<i class="fa-solid fa-circle-check text-teal-400"></i>';
-
             let themeClass = type === 'error'
                 ? 'bg-red-950/80 border-y-red-900 border-r-red-900 border-l-red-500 text-red-50'
                 : 'bg-[#03201c flex] border-y-[#083a33] border-r-[#083a33] border-l-teal-500 text-teal-50';
-
             let titleClass = type === 'error' ? 'text-red-300' : 'text-teal-300';
 
             toast.className = `toast-notification flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-none shadow-2xl border-y border-r border-l-4 transform transition-all duration-500 translate-x-full opacity-0 backdrop-blur-md ${themeClass.replace(' flex', '')}`;
@@ -555,11 +308,7 @@
             `;
 
             container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.remove('translate-x-full', 'opacity-0');
-            }, 50);
-
+            setTimeout(() => toast.classList.remove('translate-x-full', 'opacity-0'), 50);
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-x-[120%]');
                 setTimeout(() => toast.remove(), 500);
@@ -593,7 +342,6 @@
             btnIcon.classList.add("hidden");
             btnLoading.classList.remove("hidden");
 
-            // Tampilkan Overlay Loading
             overlay.classList.remove("hidden");
             setTimeout(() => overlay.classList.remove("opacity-0"), 10);
 
@@ -631,7 +379,6 @@
 
                     document.getElementById("tabelRiwayat").classList.remove("hidden");
 
-                    // Sembunyikan Header Welcome agar 1 layar pas
                     const heroWelcome = document.getElementById("heroWelcome");
                     if (heroWelcome) { heroWelcome.classList.add("hidden"); }
 
@@ -650,7 +397,6 @@
                 showToast("Gagal terhubung ke database. Cek koneksi Anda.", "error");
                 console.error(error);
             } finally {
-                // Sembunyikan Overlay
                 overlay.classList.add("opacity-0");
                 setTimeout(() => overlay.classList.add("hidden"), 500);
 
@@ -667,7 +413,7 @@
             tbody.innerHTML = "";
 
             if (historyArray.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="px-4 sm:px-5 py-8 sm:py-10 text-center text-slate-400 font-medium italic text-sm">Belum ada riwayat pemeriksaan fisik tercatat di database.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="px-4 sm:px-5 py-8 sm:py-10 text-center text-slate-400 font-medium italic text-sm">Belum ada riwayat pemeriksaan fisik tercatat di database.</td></tr>`;
                 return;
             }
 
@@ -676,25 +422,30 @@
                 tr.className = "hover:bg-white/5 transition-colors border-b border-white/5";
 
                 let catatanText = (item.catatan !== "-" && item.catatan !== "") ? item.catatan : "-";
+                // TAMBAHAN: Logika untuk menampilkan saran
+                let saranText = (item.saran && item.saran !== "-" && item.saran !== "") ? item.saran : "-";
 
                 tr.innerHTML = `
-                    <td data-label="Tanggal" class="px-3 py-2 text-center font-black text-white/90 italic tracking-tighter text-[10px] sm:text-xs">
+                    <td data-label="Tanggal" class="px-3 py-2 text-center font-black text-white/90 italic tracking-tighter text-[10px] sm:text-xs whitespace-nowrap">
                         <span class="td-content">${item.tanggal}</span>
                     </td>
-                    <td data-label="Tinggi" class="px-3 py-2 text-center">
+                    <td data-label="Tinggi" class="px-3 py-2 text-center whitespace-nowrap">
                         <span class="td-content"><span class="stat-badge bg-teal-500/20 text-teal-300 rounded-none font-black border border-teal-500/30 shadow-md inline-block">${item.tinggi} CM</span></span>
                     </td>
-                    <td data-label="Berat" class="px-3 py-2 text-center">
+                    <td data-label="Berat" class="px-3 py-2 text-center whitespace-nowrap">
                         <span class="td-content"><span class="stat-badge bg-indigo-500/20 text-indigo-300 rounded-none font-black border border-indigo-500/30 shadow-md inline-block">${item.berat} KG</span></span>
                     </td>
-                    <td data-label="L. Perut" class="px-3 py-2 text-center">
+                    <td data-label="L. Perut" class="px-3 py-2 text-center whitespace-nowrap">
                         <span class="td-content"><span class="stat-badge bg-emerald-500/20 text-emerald-300 rounded-none font-black border border-emerald-500/30 shadow-md inline-block">${item.l_perut || '-'} CM</span></span>
                     </td>
-                    <td data-label="L. Kepala" class="px-3 py-2 text-center">
+                    <td data-label="L. Kepala" class="px-3 py-2 text-center whitespace-nowrap">
                         <span class="td-content"><span class="stat-badge bg-amber-500/20 text-amber-300 rounded-none font-black border border-amber-500/30 shadow-md inline-block">${item.l_kepala || '-'} CM</span></span>
                     </td>
-                    <td data-label="Catatan" class="px-3 py-2 text-teal-100/90 text-[10px] sm:text-xs italic leading-relaxed whitespace-normal min-w-[120px] sm:min-w-[150px] font-medium">
+                    <td data-label="Catatan" class="px-3 py-2 text-teal-100/90 text-[10px] sm:text-xs italic leading-relaxed whitespace-normal break-words min-w-[120px] sm:min-w-[180px] font-medium">
                         <span class="td-content text-left md:text-center block">${catatanText}</span>
+                    </td>
+                    <td data-label="Saran" class="px-3 py-2 text-teal-100/90 text-[10px] sm:text-xs italic leading-relaxed whitespace-normal break-words min-w-[120px] sm:min-w-[180px] font-medium">
+                        <span class="td-content text-left md:text-center block">${saranText}</span>
                     </td>
                     <td data-label="Pemeriksa" class="px-3 py-2 text-teal-200/70 text-[8px] sm:text-[9px] font-black uppercase tracking-widest">
                         <span class="td-content">${item.pemeriksa}</span>
@@ -752,13 +503,17 @@
                     <th style="width:10%">L. Perut</th>
                     <th style="width:10%">L. Kepala</th>
                     <th>Catatan Medis</th>
-                    <th style="width:18%">Pemeriksa</th>
+                    <th>Masukan Saran</th>
+                    <th style="width:15%">Pemeriksa</th>
                 </tr>`;
 
             if (globalHistory.length === 0) {
-                wordContent += `<tr><td colspan="7" class="center">Belum ada riwayat tercatat.</td></tr>`;
+                wordContent += `<tr><td colspan="8" class="center">Belum ada riwayat tercatat.</td></tr>`;
             } else {
                 globalHistory.forEach(item => {
+                    // TAMBAHAN: Mengambil data saran untuk Word
+                    let saranValue = (item.saran && item.saran !== "-" && item.saran !== "") ? item.saran : "-";
+                    
                     wordContent += `<tr>
                         <td class="center">${item.tanggal}</td>
                         <td class="center">${item.tinggi} CM</td>
@@ -766,6 +521,7 @@
                         <td class="center">${item.l_perut || '-'} CM</td>
                         <td class="center">${item.l_kepala || '-'} CM</td>
                         <td>${(item.catatan !== "-" && item.catatan !== "") ? item.catatan : "-"}</td>
+                        <td>${saranValue}</td>
                         <td>${item.pemeriksa}</td>
                     </tr>`;
                 });
@@ -777,17 +533,14 @@
             </body></html>`;
 
             let sourceHTML = wordHeader + wordContent;
-
-            // Tambahkan BOM untuk kompabilitas utf-8 MS Word
             let blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
-
             let url = URL.createObjectURL(blob);
             let link = document.createElement("a");
             link.href = url;
             let safeName = globalProfile.nama.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
             link.download = `Riwayat_Kesehatan_${safeName}.doc`;
 
-            showToast("Menyusun file Word...", "success"); // Alert preparing document
+            showToast("Menyusun file Word...", "success"); 
 
             document.body.appendChild(link);
             link.click();
